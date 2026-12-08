@@ -1,0 +1,646 @@
+/* ==========================================================================
+   CHASKA Scope 1 Fixes: Global Chrome, Header, Announcement, Mobile Menu,
+   Search Panel, Cart Drawer, Intro Splash & Footer
+   ========================================================================== */
+
+:root {
+  --nav-glass-opacity: 0.92;
+}
+
+/* 0. Remove Android / touch browser blue tap highlight across interactive controls
+   while keeping keyboard :focus-visible focus rings intact */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button,
+summary,
+input,
+select,
+textarea,
+label,
+[role="button"],
+[tabindex],
+.button,
+.icon-button,
+.nav-link,
+.hero-carousel-dot,
+.pdp-pack-option,
+.pdp-combo-option,
+.pdp-accordion-trigger,
+.faq-card-trigger,
+.b2b-faq-trigger,
+.qty-step-btn,
+.shop-quick-add {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 1. Header ::before full-height coverage, translucent frosted glass & crisp scroll progress bar */
+.site-header {
+  --nav-glass: rgb(23 36 91 / var(--nav-glass-opacity));
+}
+
+.site-header.source-contrast {
+  --nav-glass: rgb(245 238 221 / var(--nav-glass-opacity));
+}
+
+.site-header::before {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.site-header-search-panel {
+  background: rgb(246 239 223 / 0.98);
+}
+
+.motion-scroll-progress-bar {
+  height: 2.5px;
+  box-shadow: none;
+  z-index: 10001;
+  background: linear-gradient(90deg, #e2ae35 0%, #c8324c 60%, #e2ae35 100%);
+  transform-origin: left center;
+}
+
+/* 2. Z-index hierarchy: open mobile menu / search must sit above PDP sticky sheet & cart */
+.sticky-action-sheet {
+  z-index: 90;
+}
+
+.site-header.menu-open,
+.site-header.search-open {
+  z-index: 1100;
+}
+
+/* Prevent 100vw backdrop overflow when vertical scrollbar is present */
+.site-header-search-backdrop,
+.mobile-nav-backdrop {
+  width: 100%;
+  height: 100dvh;
+}
+
+/* 3. Overscroll lock when mobile menu, search panel, or cart drawer is open
+   (Avoids overflow: hidden on html/body which breaks position: sticky on .site-header when scrolled) */
+html.header-overlay-open,
+html.cart-drawer-open {
+  overscroll-behavior: none;
+}
+
+.drawer-backdrop {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.cart-drawer {
+  overscroll-behavior: contain;
+}
+
+.cart-drawer .cart-items {
+  overscroll-behavior: contain;
+}
+
+.cart-drawer .drawer-heading,
+.cart-drawer .drawer-bottom,
+.cart-drawer .empty-bag {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+/* 4. Announcement bar: seamless left-aligned marquee track & reduced-motion fallback */
+.announcement {
+  justify-content: flex-start !important;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement {
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 36px !important;
+    padding: 6px 12px;
+  }
+
+  .announcement-track {
+    animation: none !important;
+    width: 100%;
+    white-space: normal;
+  }
+
+  .announcement-content[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  .announcement-item:not(:first-child) {
+    display: none !important;
+  }
+
+  .announcement-item {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3 !important;
+  }
+
+  .announcement-dot {
+    display: none;
+  }
+}
+
+/* 5. Search panel: hide native webkit clear icon & style clean title/note/price rows */
+.site-header-search-row input[type="search"]::-webkit-search-cancel-button,
+.site-header-search-row input[type="search"]::-webkit-search-decoration,
+.site-header-search-row input[type="search"]::-webkit-search-results-button,
+.site-header-search-row input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.site-header-search-results a {
+  gap: 12px;
+  min-height: 44px;
+}
+
+.search-result-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.search-result-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+
+.search-result-note {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #596078;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-price {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--chaska-indigo);
+}
+
+.site-header-search-results a:hover .search-result-price {
+  color: var(--chaska-chilli);
+}
+
+/* ==========================================================================
+   Mobile Chrome & Navigation (<= 760px)
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* >= 44px mobile header touch targets inside 64px header height */
+  .header-inner {
+    grid-template-columns: minmax(94px, 1fr) auto minmax(94px, 1fr);
+    width: calc(100% - 28px);
+    height: 64px;
+    gap: 0;
+  }
+
+  .brand-link {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(90px, 28vw, 112px);
+    max-width: 100%;
+    aspect-ratio: 940 / 340;
+  }
+
+  .header-brand-logo-wrap,
+  .header-brand-logo-wrap .chaska-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .header-inner .brand-wordmark,
+  .header-inner .brand-link img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .mobile-menu,
+  .header-actions .search-button,
+  .header-actions .cart-button {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+  }
+
+  .header-actions .cart-button .cart-count {
+    top: -2px;
+    right: -2px;
+  }
+
+  /* Mobile menu drawer: scroll-safe on short screens & crisp 46px links */
+  .mobile-nav {
+    max-width: 100vw;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overflow-x: clip;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-nav-inner {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Search panel mobile spacing, 16px font (prevents iOS zoom), >= 44px clear button */
+  .site-header-search-panel {
+    max-width: 100vw;
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+
+  .site-header-search-inner {
+    width: calc(100% - 28px);
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 14px 0 18px;
+  }
+
+  .site-header-search-row {
+    gap: 10px;
+    padding-bottom: 6px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .site-header-search-row svg {
+    flex-shrink: 0;
+  }
+
+  .site-header-search-row input {
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 10px 0;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .site-header-search-row .icon-button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    flex: 0 0 auto;
+  }
+
+  .site-header-search-results {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .site-header-search-results a {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px 0;
+    gap: 10px;
+    min-height: 48px;
+  }
+
+  /* Cart drawer: square corners on mobile (no rounded-corner notch exposing backdrop),
+     single close button in header, >= 44px stepper buttons */
+  .cart-drawer {
+    border-radius: 0;
+    width: min(100%, 480px);
+    max-width: 100vw;
+    top: var(--cart-drawer-top, 64px);
+  }
+
+  .drawer-backdrop {
+    top: var(--cart-drawer-top, 64px);
+  }
+
+  .drawer-heading {
+    padding: 18px 18px 16px;
+  }
+
+  .drawer-heading h2 {
+    font-size: 28px;
+  }
+
+  /* Header bag button turns into X on mobile; hide redundant inner close button */
+  .cart-drawer .drawer-heading > .icon-button {
+    display: none;
+  }
+
+  .cart-items {
+    padding: 0 18px;
+  }
+
+  .cart-item {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 0;
+  }
+
+  .cart-item > div {
+    min-width: 0;
+  }
+
+  .cart-item img {
+    width: 80px;
+    height: 88px;
+    border-radius: 10px;
+  }
+
+  .cart-item h3 {
+    font-size: 19px;
+    margin: 0 0 4px;
+  }
+
+  .small-quantity {
+    gap: 10px;
+  }
+
+  .small-quantity button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgb(23 36 91 / 0.24);
+    background: rgb(255 253 247 / 0.72);
+  }
+
+  .drawer-bottom {
+    padding: 16px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cart-drawer .empty-bag {
+    padding: 24px 20px;
+  }
+
+  .cart-drawer .empty-bag h3 {
+    margin: 14px 0 6px;
+  }
+
+  .cart-drawer .empty-bag p {
+    margin-bottom: 18px;
+  }
+
+  /* Footer mobile hierarchy, balanced 2-column layout & >= 44px touch targets */
+  .footer {
+    padding: 52px 20px 28px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding-bottom: 36px;
+  }
+
+  .footer-top > div:first-child {
+    grid-column: span 2;
+  }
+
+  .footer-top > div:first-child p {
+    margin-top: 16px;
+    max-width: 34ch;
+  }
+
+  .footer-top > div:not(:first-child):not(:last-child) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-top > div:last-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    column-gap: 20px;
+  }
+
+  .footer-top > div:last-child h4 {
+    grid-column: 1 / -1;
+  }
+
+  .footer h4 {
+    margin: 4px 0 8px;
+  }
+
+  .footer-top a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 0;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+
+  .footer-bottom {
+    padding-top: 18px;
+    gap: 8px 18px;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .footer-bottom div {
+    gap: 16px;
+  }
+
+  .footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+}
+
+/* ==========================================================================
+   Short Viewports (max-height: 700px) — Keep Cart Checkout CTA Reachable
+   ========================================================================== */
+@media (max-height: 700px) {
+  .cart-drawer .drawer-heading {
+    padding: 12px 18px;
+  }
+
+  .cart-drawer .drawer-heading h2 {
+    font-size: 24px;
+  }
+
+  .cart-drawer .cart-items {
+    padding: 0 18px;
+  }
+
+  .cart-drawer .cart-item {
+    padding: 11px 0;
+    gap: 12px;
+  }
+
+  .cart-drawer .cart-item img {
+    width: 68px;
+    height: 74px;
+  }
+
+  .cart-drawer .cart-item h3 {
+    font-size: 17px;
+    margin: 0 0 2px;
+  }
+
+  .cart-drawer .cart-item strong {
+    margin: 4px 0 6px;
+  }
+
+  .cart-drawer .drawer-bottom {
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cart-drawer .drawer-bottom > p {
+    margin: 6px 0 12px;
+  }
+
+  .cart-drawer .empty-bag {
+    padding: 16px 20px;
+  }
+
+  .cart-drawer .empty-bag h3 {
+    font-size: 24px;
+    margin: 12px 0 4px;
+  }
+
+  .cart-drawer .empty-bag p {
+    margin-bottom: 14px;
+  }
+
+  .site-header-search-results {
+    max-height: calc(100dvh - 136px);
+  }
+
+  .mobile-nav a {
+    min-height: 44px;
+  }
+}
+
+/* ==========================================================================
+   Small Phones (<= 430px and <= 360px / 320px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .cart-drawer {
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .announcement {
+    font-size: 11px !important;
+    letter-spacing: 0.045em !important;
+  }
+
+  .announcement-item {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .announcement-item > span:first-child {
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-inner {
+    width: calc(100% - 20px);
+    grid-template-columns: minmax(92px, 1fr) auto minmax(92px, 1fr);
+    gap: 4px;
+  }
+
+  .brand-link {
+    width: clamp(88px, 28vw, 102px);
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .mobile-nav-inner {
+    padding: 10px 16px 16px;
+  }
+
+  .site-header-search-inner {
+    width: calc(100% - 22px);
+  }
+
+  .site-header-search-row input {
+    font-size: 16px;
+  }
+
+  .search-result-title {
+    font-size: 13px;
+  }
+
+  .search-result-note {
+    font-size: 11px;
+  }
+
+  .search-result-price {
+    font-size: 11.5px;
+  }
+
+  .cart-items {
+    padding: 0 14px;
+  }
+
+  .drawer-heading {
+    padding: 12px 14px;
+  }
+
+  .drawer-bottom {
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .footer {
+    padding: 46px 16px 24px;
+  }
+
+  .footer-top {
+    gap: 24px 14px;
+  }
+
+  .footer-top img {
+    width: 176px;
+  }
+}

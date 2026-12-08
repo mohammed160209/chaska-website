@@ -1,0 +1,12 @@
+/shop /collections 301
+/our-story /about 301
+/gift-hampers /collections 301
+/diy-kits /collections 301
+/build-box /collections 301
+/build-your-box /collections 301
+/shipping /policies/shipping 301
+/returns /policies/returns 301
+/privacy /policies/privacy 301
+/terms /policies/terms 301
+/product/:handle /products/:handle 301
+/* /index.html 200

@@ -1,0 +1,921 @@
+/* ==========================================================================
+   CHASKA Scope 3 Fixes: Collections (/collections) & Product Detail Pages (/products/*)
+   ========================================================================== */
+
+/* Keep Collections CTA buttons anchored on hover while card still zooms image subtly */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shop-tile:has(.shop-card-actions:hover):hover {
+    translate: none;
+  }
+}
+
+/* 1. Sticky Action Sheet layering & smart hide state */
+.sticky-action-sheet {
+  z-index: 90;
+  transition: transform 240ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease;
+}
+
+.sticky-action-sheet.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(100% + 16px));
+}
+
+/* 2. PDP Buy Row: restore flex layout on ALL viewports (fixes .motion-button inline-block override) */
+.motion-button.pdp-buy-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.pdp-buy-row .quantity-picker {
+  position: relative;
+  width: auto;
+  min-width: 132px;
+  min-height: 48px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: rgba(255, 250, 240, 0.72);
+  transition: border-color 180ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.qty-pill-halo {
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  pointer-events: none;
+  border: 2px solid #f4bd1c;
+  box-shadow: 0 0 0 4px rgba(244, 189, 28, 0.24);
+}
+
+.qty-pill-halo.is-dec {
+  border-color: rgba(23, 36, 91, 0.55);
+  box-shadow: 0 0 0 3px rgba(23, 36, 91, 0.14);
+}
+
+.pdp-buy-row .quantity-picker:has(.qty-step-btn:active:not(:disabled)) {
+  border-color: #17245b;
+  background: #fffaf0;
+}
+
+.pdp-buy-row .quantity-picker .qty-step-btn {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #17245b;
+  transition-property: background-color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdp-buy-row .quantity-picker .qty-step-btn:hover:not(:disabled) {
+    background: rgba(23, 36, 91, 0.08);
+  }
+}
+
+.pdp-buy-row .quantity-picker .qty-step-btn:active:not(:disabled) {
+  background: rgba(244, 189, 28, 0.36);
+}
+
+.pdp-buy-row .quantity-picker .qty-step-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.rolling-count {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+}
+
+.rolling-count-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rolling-digits-track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rolling-digit-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 0.68em;
+  height: 22px;
+  overflow: hidden;
+}
+
+.rolling-count-digit {
+  display: inline-block;
+  grid-area: 1 / 1;
+  text-align: center;
+  line-height: 22px;
+  will-change: transform, opacity;
+}
+
+.small-quantity .rolling-count {
+  min-width: 22px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.small-quantity .rolling-digit-slot {
+  height: 18px;
+}
+
+.small-quantity .rolling-count-digit {
+  line-height: 18px;
+}
+
+.pdp-buy-row .add-button {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 20px;
+  gap: 9px;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(23, 36, 91, 0.16);
+  transition-property: box-shadow, border-color, filter, background-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pdp-buy-row .add-button-slot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 26px;
+  overflow: hidden;
+}
+
+.pdp-buy-row .add-button-content {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.pdp-buy-row .add-button-ripple {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 189, 28, 0.45) 0%, rgba(255, 255, 255, 0.18) 55%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pdp-buy-row .add-button:active:not(:disabled),
+.pdp-buy-row .add-button.cta-dome:hover:active:not(:disabled) {
+  box-shadow: inset 0 2px 8px rgba(10, 16, 48, 0.36), 0 1px 4px rgba(23, 36, 91, 0.14);
+  filter: brightness(0.94);
+}
+
+.pdp-buy-row .add-button-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), background-color 180ms ease, color 180ms ease;
+}
+
+.pdp-buy-row .add-button:hover:not(:disabled) .add-button-icon {
+  transform: translateY(-1px) rotate(-6deg);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pdp-buy-row .add-button:active:not(:disabled) .add-button-icon {
+  transform: scale(0.82) rotate(-12deg) translateY(1.5px);
+}
+
+.pdp-buy-row .add-button-icon.is-confirm {
+  background: #f4bd1c;
+  color: #17245b;
+}
+
+.pdp-accordion-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pdp-accordion-leading {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(23, 36, 91, 0.06);
+  color: #17245b;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.pdp-accordion-item.open .pdp-accordion-leading {
+  background: rgba(244, 189, 28, 0.24);
+  color: #17245b;
+}
+
+@media (hover: hover) {
+  .pdp-accordion-trigger:hover .pdp-accordion-leading {
+    background: rgba(23, 36, 91, 0.11);
+    color: #c39334;
+    transform: translateY(-0.5px);
+  }
+}
+
+/* 3. PDP Combo Options: align titles, prices & badges cleanly across all 3 cards */
+.pdp-combo-picker {
+  align-items: stretch;
+}
+
+.pdp-combo-option,
+.pdp-combo-option.recommended {
+  height: 100%;
+  padding: 40px 12px 18px;
+}
+
+.pdp-combo-badge {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  color: #315b30;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pdp-combo-option.recommended .pdp-combo-badge {
+  inset: 0 0 auto;
+  padding: 7px 6px;
+  border-radius: 12px 12px 0 0;
+  background: #f4bd1c;
+  color: #17245b;
+  text-align: center;
+  font-weight: 800;
+}
+
+.pdp-combo-price {
+  margin: auto 0 6px;
+  padding-top: 10px;
+}
+
+/* 4. Collections Empty State */
+.empty-state {
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0 auto;
+  max-width: 42ch;
+  color: #515b7a;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.empty-state .button {
+  margin: 18px auto 0;
+  min-height: 46px;
+  display: inline-flex;
+}
+
+/* 5. Tablet & Mobile PDP refinements (<= 900px) */
+@media (max-width: 900px) {
+  .pdp-page {
+    padding: 0 0 calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Fix 760px gallery width mismatch (aspect-ratio + max-height shrank width to 462px) */
+  .pdp-gallery-main {
+    width: 100%;
+    max-width: none;
+    max-height: clamp(320px, 68vw, 500px);
+  }
+
+  /* Fix PDP review stars specificity override (.pdp-review-top span in style.css) */
+  .pdp-review-card .pdp-review-top .pdp-review-stars {
+    color: #d6a42b;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  /* PDP ReviewCarousel mobile prev/next navigation controls */
+  .pdp-review-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .pdp-review-nav,
+  .pdp-review-prev,
+  .pdp-review-next {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(23, 36, 91, 0.22);
+    background: #ffffff;
+    color: #17245b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(23, 36, 91, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .pdp-review-nav:hover:not(:disabled),
+  .pdp-review-nav:focus-visible {
+    background: #17245b;
+    border-color: #17245b;
+    color: #ffffff;
+  }
+
+  .pdp-review-swiper {
+    padding-bottom: 42px !important;
+  }
+
+  .pdp-accordion-trigger {
+    min-height: 48px;
+    padding: 14px 0;
+    gap: 12px;
+  }
+
+  .pdp-accordion-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pdp-size-picker button,
+  .pdp-combo-option,
+  .pdp-pack-option,
+  .pdp-buy-row,
+  .pdp-accordion-trigger,
+  #pdp-reviews {
+    scroll-margin-top: 84px;
+    scroll-margin-bottom: 108px;
+  }
+
+  .pdp-rating-anchor {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .pdp-buy-row .add-button {
+    font-size: 11px;
+    letter-spacing: .05em;
+  }
+
+  /* Equalize Variety Box 3-pack selector cards (All 4 Flavours Combo) */
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-option,
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-option.pdp-pack-mid {
+    min-width: 0;
+    height: 100%;
+    padding: 12px 9px;
+    gap: 4px;
+    transform: none;
+    border-radius: 14px;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-mid:hover {
+    transform: none;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-badge,
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-mid .pdp-pack-badge {
+    position: static;
+    transform: none;
+    align-self: flex-start;
+    margin: 0 0 4px;
+    padding: 3px 7px;
+    font-size: 9px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-label {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-price {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: clamp(15px, 4.4vw, 18px);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 6. Mobile Collections & PDP Layout (<= 760px) */
+@media (max-width: 760px) {
+  /* Prevent 1fr implicit min-width:auto from expanding PDP column past narrow mobile viewports */
+  .pdp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pdp-gallery,
+  .pdp-info,
+  .pdp-mobile-gallery {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Single-line breadcrumb with safe ellipsis & >= 44px tap targets on links */
+  .breadcrumb,
+  .shop-breadcrumb {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .breadcrumb a,
+  .shop-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+
+  .breadcrumb span,
+  .shop-breadcrumb span {
+    flex-shrink: 0;
+  }
+
+  .breadcrumb strong,
+  .shop-breadcrumb strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Trust strip: 3-column on tablet, clean 1-col stack <= 600px (zero 2+1 orphan) */
+  .pdp-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .pdp-trust div {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  /* Restore & polish filter chips on mobile with >= 44px touch targets */
+  .shop-filter-tabs {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 14px 0 6px;
+  }
+
+  .shop-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 15px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .shop-toolbar {
+    margin: 12px 0 20px;
+  }
+
+  .shop-search {
+    height: auto;
+    min-height: 52px;
+    padding: 4px 6px 4px 14px;
+    gap: 8px;
+  }
+
+  .shop-search input {
+    font-size: 16px;
+    min-width: 0;
+  }
+
+  .shop-search-clear {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .shop-search-sort-pill {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 24px 0 12px;
+  }
+
+  .shop-search-sort-pill select {
+    min-height: 44px;
+    font-size: 11.5px;
+  }
+
+  /* Equalized card heights & bottom-aligned ADD TO BAG buttons */
+  .shop-grid {
+    align-items: stretch;
+  }
+
+  .shop-tile {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shop-grid .shop-tile .product-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+
+  .shop-grid .shop-tile .product-card-details {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .shop-grid .shop-tile .shop-pack-summary {
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .shop-grid .shop-tile .shop-card-actions {
+    margin-top: 12px;
+  }
+
+  .shop-grid .shop-tile .shop-quick-add {
+    min-height: 44px;
+    margin-top: 0;
+  }
+
+  /* Equalize related product cards on PDPs */
+  .related .product-grid {
+    align-items: stretch;
+  }
+
+  .related .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .related .product-card-details {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* PDP mobile gallery & combo cards */
+  .pdp-gallery-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pdp-combo-option,
+  .pdp-combo-option.recommended {
+    padding: 36px 9px 14px;
+  }
+
+  .pdp-combo-badge {
+    top: 8px;
+    left: 9px;
+    right: 9px;
+    font-size: 9px;
+  }
+
+  .pdp-combo-option.recommended .pdp-combo-badge {
+    padding: 6px 4px;
+  }
+}
+
+/* 7. Sticky bar mobile sizing (<= 600px / <= 430px / <= 360px) */
+@media (max-width: 600px) {
+  .pdp-trust {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pdp-trust div {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .sticky-action-sheet {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+  }
+
+  .sticky-action-pill {
+    height: 50px;
+    padding: 0 14px;
+  }
+
+  .sticky-action-btn {
+    min-height: 44px;
+    font-size: 11.5px;
+    letter-spacing: .04em;
+    gap: 6px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .sticky-buy {
+    padding-right: 24px;
+  }
+
+  .sticky-add {
+    padding-left: 24px;
+  }
+
+  .sticky-slider-handle {
+    width: 42px;
+    height: 42px;
+    left: calc(50% - 21px);
+    top: calc(50% - 21px);
+  }
+}
+
+/* 8. Narrow mobile fit (<= 375px / 320px) */
+@media (max-width: 375px) {
+  .shop-filter-tabs {
+    gap: 6px;
+  }
+
+  .shop-filter-pill {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .shop-search {
+    padding: 4px 6px 4px 11px;
+    gap: 6px;
+  }
+
+  .shop-search input {
+    font-size: 16px;
+  }
+
+  .shop-search input::placeholder {
+    font-size: 13px;
+  }
+
+  .shop-search-sort-pill {
+    padding: 0 20px 0 10px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .shop-search-sort-pill select {
+    min-height: 44px;
+    font-size: 11px;
+  }
+
+  .shop-grid {
+    gap: 10px;
+  }
+
+  .shop-tile {
+    padding: 9px;
+  }
+
+  .shop-grid .product-card .pack-price-line strong {
+    font-size: 17px;
+  }
+
+  /* PDP 320px buy row, title, thumbs, rating & 3-column pack/combo cards */
+  .pdp-info h1 {
+    font-size: clamp(32px, 10vw, 40px);
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .pdp-gallery-thumbs {
+    max-width: 100%;
+  }
+
+  .pdp-thumb {
+    min-width: 0;
+  }
+
+  .pdp-size-picker,
+  .pdp-combo-picker,
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) {
+    gap: 6px;
+  }
+
+  .pdp-size-picker button {
+    padding: 11px 6px 9px;
+  }
+
+  .pdp-size-picker small {
+    white-space: normal;
+    font-size: 8.5px;
+    line-height: 1.25;
+  }
+
+  .pdp-size-weight {
+    font-size: 22px;
+  }
+
+  .pdp-combo-option,
+  .pdp-combo-option.recommended {
+    padding: 34px 6px 12px;
+  }
+
+  .pdp-combo-badge {
+    left: 6px;
+    right: 6px;
+    font-size: 8.5px;
+  }
+
+  .pdp-combo-label {
+    font-size: 10.5px;
+  }
+
+  .pdp-combo-option strong {
+    font-size: 13.5px;
+  }
+
+  .pdp-combo-sub,
+  .pdp-combo-save {
+    font-size: 9.5px;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-option,
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-option.pdp-pack-mid {
+    padding: 10px 7px;
+  }
+
+  .pdp-pack-picker:not(:has(.pdp-pack-mrp)) .pdp-pack-label {
+    font-size: 11px;
+  }
+
+  .pdp-buy-row {
+    gap: 6px;
+  }
+
+  .pdp-buy-row .quantity-picker {
+    min-width: 100px;
+  }
+
+  .pdp-buy-row .add-button {
+    min-width: 0;
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 10.5px;
+    letter-spacing: .015em;
+  }
+
+  .pdp-buy-row .add-button svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .pdp-rating-inline,
+  .pdp-rating-row {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 5px;
+  }
+
+  .pdp-rating-inline > *,
+  .pdp-rating-row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pdp-stars {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
+
+  .pdp-rating-label,
+  .pdp-rating-text {
+    font-size: 10px;
+  }
+
+  .pdp-rating-anchor {
+    padding: 0;
+    font-size: 9px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .pdp-rating-inline,
+  .pdp-rating-row {
+    column-gap: 4px;
+  }
+  .sticky-action-sheet {
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sticky-action-pill {
+    height: 48px;
+    padding: 0 12px;
+  }
+
+  .sticky-action-btn {
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    gap: 4px;
+  }
+
+  .sticky-buy {
+    padding-right: 22px;
+  }
+
+  .sticky-add {
+    padding-left: 22px;
+  }
+
+  .chevron-chain {
+    width: 16px;
+    height: 11px;
+  }
+
+  .sticky-slider-handle {
+    width: 38px;
+    height: 38px;
+    left: calc(50% - 19px);
+    top: calc(50% - 19px);
+  }
+}

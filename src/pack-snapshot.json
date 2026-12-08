@@ -1,0 +1,130 @@
+{
+  "jalapeno-makhana": [
+    {
+      "variantId": "jalapeno-makhana-100g-jar",
+      "title": "100g jar",
+      "label": "Jar",
+      "size": "100g",
+      "price": 245.65,
+      "compareAtPrice": 289,
+      "stock": 10,
+      "badge": "Signature jar"
+    },
+    {
+      "variantId": "jalapeno-makhana-50g-pouch",
+      "title": "50g pouch",
+      "label": "Pouch",
+      "size": "50g",
+      "price": 126.65,
+      "compareAtPrice": 149,
+      "stock": 30,
+      "badge": "Limited stock"
+    },
+    {
+      "variantId": "jalapeno-makhana-70g-jar",
+      "title": "70g jar",
+      "label": "Jar",
+      "size": "70g",
+      "price": 194.65,
+      "compareAtPrice": 229,
+      "stock": 40,
+      "badge": "Limited stock"
+    }
+  ],
+  "cheddar-cheese": [
+    {
+      "variantId": "cheddar-cheese-100g-jar",
+      "title": "100g jar",
+      "label": "Jar",
+      "size": "100g",
+      "price": 245.65,
+      "compareAtPrice": 289,
+      "stock": 10,
+      "badge": "Signature jar"
+    },
+    {
+      "variantId": "cheddar-cheese-50g-pouch",
+      "title": "50g pouch",
+      "label": "Pouch",
+      "size": "50g",
+      "price": 126.65,
+      "compareAtPrice": 149,
+      "stock": 30,
+      "badge": "Limited stock"
+    },
+    {
+      "variantId": "cheddar-cheese-70g-jar",
+      "title": "70g jar",
+      "label": "Jar",
+      "size": "70g",
+      "price": 194.65,
+      "compareAtPrice": 229,
+      "stock": 30,
+      "badge": "Limited stock"
+    }
+  ],
+  "mint-pudhina": [
+    {
+      "variantId": "mint-pudhina-100g-jar",
+      "title": "100g jar",
+      "label": "Jar",
+      "size": "100g",
+      "price": 245.65,
+      "compareAtPrice": 289,
+      "stock": 10,
+      "badge": "Signature jar"
+    },
+    {
+      "variantId": "mint-pudhina-50g-pouch",
+      "title": "50g pouch",
+      "label": "Pouch",
+      "size": "50g",
+      "price": 126.65,
+      "compareAtPrice": 149,
+      "stock": 30,
+      "badge": "Limited stock"
+    },
+    {
+      "variantId": "mint-pudhina-70g-jar",
+      "title": "70g jar",
+      "label": "Jar",
+      "size": "70g",
+      "price": 194.65,
+      "compareAtPrice": 229,
+      "stock": 30,
+      "badge": "Limited stock"
+    }
+  ],
+  "chocolate": [
+    {
+      "variantId": "chocolate-100g-jar",
+      "title": "100g jar",
+      "label": "Jar",
+      "size": "100g",
+      "price": 245.65,
+      "compareAtPrice": 289,
+      "stock": 10,
+      "badge": "Signature jar"
+    },
+    {
+      "variantId": "chocolate-50g-pouch",
+      "title": "50g pouch",
+      "label": "Pouch",
+      "size": "50g",
+      "price": 126.65,
+      "compareAtPrice": 149,
+      "stock": 30,
+      "badge": "Limited stock"
+    },
+    {
+      "variantId": "chocolate-70g-jar",
+      "title": "70g jar",
+      "label": "Jar",
+      "size": "70g",
+      "price": 194.65,
+      "compareAtPrice": 229,
+      "stock": 30,
+      "badge": "Limited stock"
+    }
+  ]
+}

@@ -1,0 +1,786 @@
+/* ==========================================================================
+   CHASKA Mobile & Accessibility Fixes — Scope 4: Secondary & Policy Pages
+   Routes: /about (/our-story), /b2b, /faq, /contact, /policies/*, 404
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Cross-Viewport Contrast, Overflow Safety & Anchor Offsets
+   -------------------------------------------------------------------------- */
+.story-highlight {
+  /* Rich saffron-amber passing WCAG AA large display contrast on white (#fff: 3.46:1) & cream (#f6efdf: 3.02:1) */
+  color: #b87f00;
+}
+
+.story-pill-dot {
+  flex-shrink: 0;
+}
+
+.story-flavour-lineup .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+#philosophy,
+#how-we-roast,
+.b2b-tier-section,
+.b2b-form-section,
+.b2b-faq-section {
+  scroll-margin-top: 96px;
+}
+
+/* Fix /about floating badges horizontal centering across all viewports (MotionFloat overrides transform) */
+.story-hero-floating-badge,
+.story-visual-badge {
+  left: 10px;
+  right: 10px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin-inline: auto;
+  transform: none;
+  translate: none;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.faq-search-box svg {
+  flex-shrink: 0;
+}
+
+.b2b-actual-form textarea,
+.contact-actual-form textarea {
+  resize: vertical;
+}
+
+/* Clean left accent bar for policy highlights without border-radius corner clip */
+.policy-highlights-box {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(23, 36, 91, 0.12);
+  border-left: 1px solid rgba(23, 36, 91, 0.12);
+  padding-left: 26px;
+}
+
+.policy-highlights-box::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #e2ae35;
+}
+
+/* Clickable mailto link inside policy footer card */
+.policy-footer-card a[href^="mailto:"] {
+  color: #17245b;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 2px;
+  overflow-wrap: anywhere;
+}
+
+.policy-footer-card a[href^="mailto:"]:hover {
+  color: #a9223a;
+}
+
+/* Contact inline field validation styles */
+.contact-actual-form .contact-field-error {
+  border-color: #a9223a !important;
+  background: #fff8f9;
+}
+
+.contact-actual-form .form-error-msg {
+  display: block;
+  margin-top: 2px;
+  color: #a9223a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+}
+
+.b2b-solution-card {
+  height: 100%;
+}
+
+.b2b-page,
+.faq-page,
+.contact-page,
+.policy-page,
+.not-found-page {
+  overflow-x: clip;
+}
+
+.contact-channel-card {
+  align-items: flex-start;
+}
+
+.not-found-badge {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.error-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Touch Targets & Input Ergonomics (<= 900px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .faq-search-box {
+    padding: 4px 10px 4px 16px;
+  }
+
+  .faq-search-box input {
+    min-height: 44px;
+    min-width: 0;
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .faq-search-clear {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+    margin-right: -4px;
+  }
+
+  .faq-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+
+  .faq-card-trigger,
+  .b2b-faq-trigger {
+    min-height: 56px;
+  }
+
+  .b2b-email-link {
+    min-height: 44px;
+    padding: 8px 4px;
+  }
+
+  .b2b-tier-btn {
+    min-height: 54px;
+  }
+
+  .b2b-actual-form :is(input, select, textarea),
+  .contact-actual-form :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .b2b-actual-form select {
+    text-overflow: ellipsis;
+  }
+
+  .contact-actual-form,
+  .contact-actual-form .form-grid-2,
+  .contact-actual-form label {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .contact-channel-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 6px 0;
+    margin: -4px 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .policy-nav-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .not-found-flavour-pill {
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet & Mobile Stack Refinements (<= 760px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  /* /about */
+  .story-hero {
+    padding: 28px 0 36px;
+  }
+
+  .story-hero-window {
+    max-width: min(320px, 100%);
+  }
+
+  .story-flavour-bottom {
+    margin-top: auto;
+  }
+
+  /* /b2b */
+  .b2b-hero {
+    padding: 40px 0 48px;
+  }
+
+  .b2b-hero-lead {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .b2b-trust-ribbon {
+    gap: 12px 20px;
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+  }
+
+  .b2b-hero-actions {
+    gap: 12px 18px;
+  }
+
+  .b2b-tier-card {
+    padding: 28px 20px;
+    border-radius: 22px;
+  }
+
+  .b2b-tier-details {
+    padding: 20px 18px;
+    gap: 16px;
+  }
+
+  /* /faq */
+  .faq-page {
+    padding-top: 32px;
+    padding-bottom: 68px;
+  }
+
+  .faq-intro {
+    margin-bottom: 28px;
+  }
+
+  .faq-cta-card {
+    margin-top: 32px;
+    padding: 24px 20px;
+    gap: 18px;
+  }
+
+  .faq-cta-left {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .faq-cta-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .faq-cta-buttons > div,
+  .faq-cta-buttons .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  /* /contact */
+  .contact-page {
+    padding-top: 32px;
+    padding-bottom: 68px;
+  }
+
+  .contact-hero-header {
+    margin-bottom: 30px;
+  }
+
+  .contact-layout-grid {
+    gap: 28px;
+  }
+
+  .contact-info-panel {
+    gap: 12px;
+  }
+
+  .contact-channel-card {
+    padding: 18px 16px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  /* /policies/* */
+  .policy-page {
+    padding-top: 28px;
+    padding-bottom: 68px;
+  }
+
+  .policy-nav-tabs {
+    margin-bottom: 24px;
+  }
+
+  .policy-header h1 {
+    font-size: clamp(32px, 8.5vw, 44px);
+  }
+
+  .policy-intro-lead {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .policy-highlights-box {
+    padding: 20px 18px 20px 22px;
+    margin-bottom: 24px;
+  }
+
+  .policy-clause-card {
+    padding: 18px 16px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .clause-number {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .clause-content h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .clause-content p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .policy-footer-card {
+    margin-top: 32px;
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .policy-footer-card .motion-button,
+  .policy-footer-card .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* /faq compact empty state */
+  .faq-empty {
+    padding: 28px 16px;
+  }
+
+  .faq-empty h3 {
+    margin: 10px 0 6px;
+  }
+
+  .faq-empty p {
+    margin: 0 auto 14px;
+  }
+
+  /* /b2b header wrapping & tag legibility */
+  .b2b-tier-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .b2b-tier-header > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .b2b-badge-live {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .b2b-solution-tag {
+    font-size: 11px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet 2-Column Grids & 4-Col Policy Tabs (601px–900px, covers 760px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .story-craft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .story-craft-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .b2b-solutions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .b2b-tier-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .policy-nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .policy-nav-tabs > div {
+    min-width: 0;
+  }
+
+  .policy-nav-tab {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 11px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Compact Layout (<= 600px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  /* /about: remove 2-line clamp that clipped taglines at 320px */
+  .story-flavour-tagline {
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: initial;
+    overflow: visible;
+  }
+
+  .story-metric-sub {
+    font-size: 11px;
+  }
+
+  .story-flavour-stock {
+    font-size: 11px;
+  }
+
+  .story-flavour-bottom {
+    font-size: 11px;
+  }
+
+  .story-craft-card {
+    align-items: flex-start;
+  }
+
+  .story-hero-actions .motion-button,
+  .story-actions .motion-button,
+  .story-cta-actions .motion-button {
+    width: 100%;
+  }
+
+  .story-hero-actions .button,
+  .story-actions .button,
+  .story-cta-actions .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  /* /b2b */
+  .b2b-page .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .b2b-tier-section {
+    padding-bottom: 48px;
+  }
+
+  .b2b-form-section {
+    padding: 48px 0;
+  }
+
+  .b2b-faq-section {
+    padding: 48px 0 64px;
+  }
+
+  .b2b-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .b2b-hero-actions .motion-button,
+  .b2b-hero-actions .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .b2b-email-link {
+    justify-content: center;
+  }
+
+  .b2b-tier-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .b2b-tier-card {
+    padding: 22px 16px;
+  }
+
+  .b2b-tier-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .b2b-tier-btn {
+    min-height: 62px;
+    padding: 12px 10px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .b2b-tier-btn strong {
+    font-size: 14.5px;
+  }
+
+  .b2b-tier-btn span {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .b2b-tier-details {
+    padding: 16px;
+    gap: 14px;
+    border-radius: 14px;
+  }
+
+  .b2b-form-left h2,
+  .b2b-faq-title {
+    font-size: clamp(26px, 7.5vw, 34px);
+  }
+
+  /* Fix legacy style.css padding on height-animated container */
+  .b2b-faq-answer {
+    padding: 0;
+  }
+
+  .b2b-faq-answer-inner {
+    padding: 14px 18px 18px;
+  }
+
+  .b2b-faq-footer-card .button {
+    min-height: 48px;
+  }
+
+  /* /faq */
+  .faq-card-trigger {
+    padding: 16px 18px;
+    gap: 12px;
+  }
+
+  .faq-card-q {
+    font-size: 15px;
+    gap: 12px;
+    padding-right: 4px;
+  }
+
+  .faq-card-answer-inner {
+    padding: 14px 18px 18px;
+  }
+
+  /* /policies/* */
+  .policy-nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .policy-nav-tabs > div {
+    min-width: 0;
+  }
+
+  .policy-nav-tab {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .policy-clause-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 16px;
+  }
+
+  /* 404 */
+  .not-found-page {
+    padding: 36px 0 68px;
+  }
+
+  .not-found-container {
+    padding: 36px 20px;
+    border-radius: 24px;
+  }
+
+  .not-found-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .not-found-actions .motion-button,
+  .not-found-actions .button {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small Mobile Widths (<= 430px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 430px) {
+  .story-eyebrow-pill {
+    max-width: 100%;
+    padding: 6px 12px;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .story-hero-floating-badge,
+  .story-visual-badge {
+    max-width: calc(100% - 20px);
+    padding: 8px 14px;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .b2b-hero h1 {
+    font-size: clamp(36px, 9.2vw, 48px);
+  }
+
+  .b2b-actual-form .form-submit-btn {
+    white-space: nowrap;
+    font-size: clamp(10.5px, 3vw, 12.5px);
+    letter-spacing: 0.03em;
+    padding: 0 12px;
+    gap: 6px;
+    min-height: 48px;
+  }
+
+  .faq-intro h1 {
+    font-size: clamp(34px, 9.2vw, 44px);
+    line-height: 1.04;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ultra-Narrow 320px–360px Guards (<= 375px / <= 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 375px) {
+  .story-flavour-cards {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .story-flavour-card {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .story-eyebrow-pill {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    padding: 5px 10px;
+    gap: 6px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .story-hero-floating-badge,
+  .story-visual-badge {
+    font-size: 11px;
+    padding: 7px 12px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .b2b-tier-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .b2b-tier-btn {
+    min-height: 54px;
+  }
+
+  .b2b-form-card,
+  .contact-form-panel {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .b2b-actual-form .form-field input,
+  .b2b-actual-form .form-field select,
+  .b2b-actual-form .form-field textarea {
+    padding-inline: 12px;
+  }
+
+  .b2b-actual-form .form-field select {
+    padding-right: 36px;
+    background-position: right 10px center;
+  }
+
+  .b2b-actual-form .form-submit-btn {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    padding: 0 10px;
+    gap: 5px;
+  }
+
+  .error-code {
+    font-size: 40px;
+  }
+
+  .not-found-container {
+    padding: 32px 16px;
+  }
+
+  .not-found-container h1 {
+    font-size: 34px;
+  }
+}
